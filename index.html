@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian — Travel, mapped for who you are</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <button class="nav__brand" data-goto="#top">Meri<span>dian</span></button>
+
+      <div class="nav__links" id="navLinks">
+        <button data-goto="#featured">Featured</button>
+        <button data-goto="#trails">Destinations</button>
+        <button data-goto="#dashboard">Dashboard</button>
+        <button data-goto="#planner">Trip Planner</button>
+        <button data-goto="#about">About</button>
+      </div>
+
+      <div class="nav__right">
+        <button class="icon-btn" id="favNavBtn" aria-label="View favorites" data-goto="#dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z" />
+          </svg>
+          <span class="icon-btn__count" id="favCount">0</span>
+        </button>
+        <button class="nav__auth-btn" id="authNavBtn">Log in</button>
+        <button class="nav__user" id="profileBtn" aria-label="Open profile" title="Profile" hidden>
+          <span class="avatar" id="profileAvatarNav">A</span>
+          <span class="nav__user-name" id="navUserName"></span>
+        </button>
+        <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="hero__eyebrow">✦ Travel, mapped for who you are</span>
+        <h1 class="hero__title">Find the trip that actually fits you</h1>
+        <p class="hero__sub">Save the places that pull at you, and Meridian quietly learns your taste — surfacing
+          destinations, not just search results.</p>
+        <div class="hero__actions">
+          <button class="btn btn--dark" data-goto="#trails">Explore destinations</button>
+          <div class="hero__stat"><b id="heroFavStat">0</b>saved to your list</div>
+        </div>
+      </div>
+      <div class="hero__visual" id="heroVisual"></div>
+    </div>
+  </header>
+
+  <!-- ============ BOOKING BAR ============ -->
+  <div class="booking">
+    <div class="booking__card">
+      <div class="booking__field">
+        <label for="bkDest">Destination</label>
+        <input type="text" id="bkDest" placeholder="Where to?">
+      </div>
+      <div class="booking__field">
+        <label for="bkDate">Dates</label>
+        <input type="text" id="bkDate" placeholder="Add dates">
+      </div>
+      <div class="booking__field">
+        <label for="bkGuests">Guests</label>
+        <select id="bkGuests">
+          <option>1 traveler</option>
+          <option>2 travelers</option>
+          <option>3–4 travelers</option>
+          <option>5+ travelers</option>
+        </select>
+      </div>
+      <div class="booking__submit">
+        <button class="btn btn--dark" id="bookingSearchBtn">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FEATURED ============ -->
+  <section class="featured" id="featured">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Curated for the season</span>
+          <h2>Featured resorts</h2>
+        </div>
+      </div>
+      <div class="carousel">
+        <button class="carousel__arrow" id="carPrev" aria-label="Previous">‹</button>
+        <div class="carousel__viewport">
+          <div class="carousel__track" id="carTrack"></div>
+        </div>
+        <button class="carousel__arrow" id="carNext" aria-label="Next">›</button>
+      </div>
+      <div class="carousel__dots" id="carDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ TRAILS / ALL DESTINATIONS ============ -->
+  <section class="trails" id="trails">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Browse by trail</span>
+          <h2>All destinations</h2>
+        </div>
+      </div>
+      <div class="trail-pills" id="trailPills"></div>
+
+      <div class="search-row">
+        <div class="search-field">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search destinations, regions...">
+        </div>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+
+      <div class="all-grid" id="allGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ PERSONALIZED DASHBOARD ============ -->
+  <section class="dashboard" id="dashboard">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Just for you</span>
+          <h2>Your dashboard</h2>
+        </div>
+      </div>
+
+      <div class="dash-locked" id="dashLocked">
+        <h3>Log in to see your dashboard</h3>
+        <p>Create a free account to save destinations, track recently viewed places, and get recommendations
+          tailored to you.</p>
+        <div class="hero__actions" style="gap:0.7rem;">
+          <button class="btn btn--dark" data-auth-open="signup">Create account</button>
+          <button class="btn btn--outline" data-auth-open="login">Log in</button>
+        </div>
+      </div>
+
+      <div class="dash-content" id="dashContent">
+        <div class="dash-block">
+          <div class="dash-block__head">
+            <h3>Quick navigation</h3>
+            <span>Jump back to what you need</span>
+          </div>
+          <div class="quicknav-row" id="quickNavRow"></div>
+        </div>
+
+        <div class="dash-block">
+          <div class="dash-block__head">
+            <h3>Recently viewed</h3>
+            <span id="recentEmpty">Nothing yet — open a destination to see it here</span>
+          </div>
+          <div class="dash-row" id="recentRow"></div>
+        </div>
+
+        <div class="dash-block">
+          <div class="dash-block__head">
+            <h3>Your favorites</h3>
+            <span id="favEmpty">Tap the heart on any card to save it</span>
+          </div>
+          <div class="dash-row" id="favRow"></div>
+        </div>
+
+        <div class="dash-block">
+          <div class="dash-block__head">
+            <h3>Popular recommendations</h3>
+            <span>Highly rated, picked for your taste</span>
+          </div>
+          <div class="dash-row" id="recRow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRIP PLANNER ============ -->
+  <section class="planner" id="planner">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Plan it out</span>
+          <h2>Trip planner</h2>
+        </div>
+        <button class="btn btn--outline btn--sm" id="plannerNewBtn" hidden>Plan a new trip</button>
+      </div>
+
+      <!-- Trip creation form -->
+      <div class="planner-form-card" id="plannerFormCard">
+        <p class="planner-form-card__intro">Enter the basics and we'll build out a day-by-day itinerary you can fill
+          in with activities.</p>
+        <form class="planner-form" id="tripForm" novalidate>
+          <div class="planner-form__grid">
+            <div>
+              <label for="tripName">Trip name</label>
+              <input type="text" id="tripName" placeholder="e.g. Summer in Santorini">
+              <span class="field-error" id="tripNameError"></span>
+            </div>
+            <div>
+              <label for="tripDestination">Destination</label>
+              <input type="text" list="tripDestinationList" id="tripDestination" placeholder="e.g. Santorini, Greece">
+              <datalist id="tripDestinationList"></datalist>
+              <span class="field-error" id="tripDestinationError"></span>
+            </div>
+            <div>
+              <label for="tripStart">Starting date</label>
+              <input type="date" id="tripStart">
+              <span class="field-error" id="tripStartError"></span>
+            </div>
+            <div>
+              <label for="tripEnd">Ending date</label>
+              <input type="date" id="tripEnd">
+              <span class="field-error" id="tripEndError"></span>
+            </div>
+            <div>
+              <label for="tripTravelers">Number of travelers</label>
+              <input type="number" id="tripTravelers" min="1" max="20" value="1">
+              <span class="field-error" id="tripTravelersError"></span>
+            </div>
+          </div>
+          <div>
+            <label for="tripDescription">Trip description</label>
+            <textarea id="tripDescription" placeholder="What's this trip about?"></textarea>
+          </div>
+          <div class="planner-form__actions">
+            <button type="submit" class="btn btn--dark">Create trip</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Trip workspace, shown once a trip exists -->
+      <div class="planner-workspace" id="plannerWorkspace" hidden>
+
+        <div id="tripOverview"></div>
+
+        <div class="dash-block">
+          <div class="dash-block__head">
+            <h3>Day-by-day itinerary</h3>
+            <button class="btn btn--outline btn--sm" id="addDayBtn">+ Add day</button>
+          </div>
+          <div class="itinerary" id="itineraryList"></div>
+        </div>
+
+        <div class="dash-block">
+          <div class="dash-block__head">
+            <h3>Trip summary</h3>
+            <span>Everything in one place</span>
+          </div>
+          <div id="tripSummary"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="wrap about__grid">
+      <div class="about__visual" id="aboutVisual"></div>
+      <div>
+        <h2 class="about__title">Built by people who'd rather be somewhere else</h2>
+        <div class="about__body">
+          <p>Meridian started as a shared spreadsheet of places three friends kept almost booking. We turned it into
+            a platform that remembers what you like, instead of asking you to filter for it every time.</p>
+          <p>No algorithmic guesswork dressed up as magic — just your saved places, your recent browsing, and
+            recommendations that actually track with both.</p>
+        </div>
+        <div class="about__stats">
+          <div class="about__stat"><b>48</b><span>Destinations</span></div>
+          <div class="about__stat"><b>12k+</b><span>Trips planned</span></div>
+          <div class="about__stat"><b>4.8</b><span>Average rating</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span class="footer__brand">Meridian</span>
+      <span class="footer__note">CODIORA | Our Code Builds Your Vision — Week 4, Iqra Noor</span>
+    </div>
+  </footer>
+
+  <!-- ============ DESTINATION DETAIL ============ -->
+  <div class="modal" id="detailModal" hidden>
+    <div class="detail-page__topbar">
+      <button class="detail-page__back" id="detailBack">← Back</button>
+      <span class="detail-page__crumb" id="detailCrumb"></span>
+    </div>
+    <div class="modal__gallery">
+      <button class="modal__gallery-arrow modal__gallery-arrow--prev" id="galleryPrev"
+        aria-label="Previous photo">‹</button>
+      <div class="modal__gallery-track" id="modalGalleryTrack"></div>
+      <button class="modal__gallery-arrow modal__gallery-arrow--next" id="galleryNext"
+        aria-label="Next photo">›</button>
+      <div class="modal__gallery-dots" id="modalGalleryDots"></div>
+    </div>
+    <div class="wrap detail-page__content">
+      <div class="detail-page__main">
+        <span class="eyebrow" id="modalTag"></span>
+        <h1 id="modalName"></h1>
+        <p id="modalDesc"></p>
+
+        <h3 class="modal__subhead">Highlights</h3>
+        <ul class="modal__highlights" id="modalHighlights"></ul>
+      </div>
+      <aside class="detail-page__sidebar">
+        <div class="price"><span id="modalPrice"></span> <span>/ person</span></div>
+        <div class="modal__travel-info">
+          <div><span>Rating</span><b id="modalRating"></b></div>
+          <div><span>Best season</span><b id="modalSeason"></b></div>
+          <div><span>Trail</span><b id="modalTrail"></b></div>
+        </div>
+        <div class="modal__sidebar-actions">
+          <button class="btn btn--dark" id="modalFavBtn">Save to favorites</button>
+          <button class="btn btn--outline" id="modalPlanBtn">Add to planned trips</button>
+          <button class="btn btn--outline" id="modalCloseBtn">Close</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ============ PROFILE PAGE ============ -->
+  <div class="modal" id="profileModal" hidden>
+    <div class="detail-page__topbar">
+      <button class="detail-page__back" id="profileBack">← Back</button>
+      <span class="detail-page__crumb">Your profile</span>
+    </div>
+    <div class="profile-page__content">
+      <div class="profile-card">
+        <div class="avatar-upload">
+          <button class="avatar avatar--lg" id="profileAvatarBig">A</button>
+          <label class="avatar-upload__label" for="profileImageInput">Change photo</label>
+          <input type="file" id="profileImageInput" accept="image/*">
+        </div>
+        <div class="profile-card__info">
+          <h2 id="profileNameDisplay">Alex Rivera</h2>
+          <p id="profileBioDisplay">Chasing shoulder-season flights and small coastal towns.</p>
+        </div>
+      </div>
+
+      <div class="profile-stats">
+        <div><b id="statFavCount">0</b><span>Favorite destinations</span></div>
+        <div><b id="statTripCount">0</b><span>Planned trips</span></div>
+        <div><b id="statViewedCount">0</b><span>Recently viewed</span></div>
+      </div>
+
+      <form class="profile-form" id="profileForm">
+        <div>
+          <label for="profileNameInput">Name</label>
+          <input type="text" id="profileNameInput" placeholder="Your name">
+        </div>
+        <div>
+          <label for="profileBioInput">Short bio</label>
+          <textarea id="profileBioInput" placeholder="A line about how you like to travel"></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn--dark">Save profile</button>
+        </div>
+      </form>
+
+      <div class="profile-page__logout">
+        <button class="btn btn--outline btn--sm" id="logoutBtn">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ AUTH ============ -->
+  <div class="auth-modal" id="authModal" hidden>
+    <div class="auth-card">
+      <button class="auth-card__close" id="authClose" aria-label="Close">×</button>
+      <span class="auth-card__eyebrow">Meridian account</span>
+      <h2>Welcome</h2>
+      <p class="auth-card__sub" id="authIntro">Log in to see your saved destinations and dashboard.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="is-active" id="authTabLogin" data-auth-tab="login">Log in</button>
+        <button type="button" id="authTabSignup" data-auth-tab="signup">Sign up</button>
+      </div>
+
+      <form class="auth-form is-active" id="loginForm" novalidate>
+        <div>
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" autocomplete="username">
+        </div>
+        <div>
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password">
+        </div>
+        <span class="auth-error" id="loginError"></span>
+        <button type="button" class="btn btn--dark" id="loginSubmitBtn">Log in</button>
+      </form>
+
+      <form class="auth-form" id="signupForm" novalidate>
+        <div>
+          <label for="signupName">Name</label>
+          <input type="text" id="signupName" autocomplete="name">
+        </div>
+        <div>
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" autocomplete="username">
+        </div>
+        <div>
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" autocomplete="new-password">
+        </div>
+        <div>
+          <label for="signupConfirm">Confirm password</label>
+          <input type="password" id="signupConfirm" autocomplete="new-password">
+        </div>
+        <span class="auth-error" id="signupError"></span>
+        <button type="button" class="btn btn--dark" id="signupSubmitBtn">Create account</button>
+      </form>
+
+      <div class="auth-switch" id="authSwitchLogin">
+        New here? <button type="button" data-auth-tab="signup">Create an account</button>
+      </div>
+      <div class="auth-switch" id="authSwitchSignup" style="display:none;">
+        Already have an account? <button type="button" data-auth-tab="login">Log in</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOASTS ============ -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
